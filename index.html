@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c1b"><meta name="color-scheme" content="dark"><link rel="manifest" href="manifest.webmanifest">
+<title>E-Bike · Cockpit</title><style>
+:root{font-family:system-ui,-apple-system,sans-serif;background:#101c1b;color:#edf6f1;font-synthesis:none}*{box-sizing:border-box}body{margin:0;overflow:hidden}button,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:1px solid #496052;background:#263c30;border-radius:12px;padding:10px 16px}button:hover{background:#344f3c}button:disabled,select:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible{outline:2px solid #c9efa1;outline-offset:3px}[hidden]{display:none!important}.ride{height:100vh;height:100dvh;max-width:1050px;margin:auto;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:8px}header{flex:0 0 46px;display:flex;align-items:center;gap:8px}header:has(#connect:not([hidden]))>strong{display:none}header strong{font-size:15px;letter-spacing:1px}#connection{font-size:12px;color:#edc795;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#connection[data-ok="true"]{color:#c7ecac}#clock{font-variant-numeric:tabular-nums;font-size:15px}.icon{width:44px;height:44px;padding:10px;display:grid;place-items:center}.icon svg{width:23px;height:23px}.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,2.1fr) repeat(3,minmax(0,1fr));gap:8px}.card{background:#1b2b27;border:1px solid #31443c;border-radius:16px;padding:clamp(7px,1.8vh,16px) 10px;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center}.hero{grid-column:1/-1;background:#d3f0b2;color:#13271c;align-items:center;border:0}.label{font-size:clamp(10px,1.7vh,13px);color:#afc3b9;margin-bottom:5px;line-height:1.2}.hero .label{color:#3d553e}.speed{font-size:clamp(52px,15vh,150px);font-size:clamp(52px,15dvh,150px);font-weight:650;letter-spacing:-4px;line-height:.95;font-variant-numeric:tabular-nums}.speed .unit{font-size:18px;letter-spacing:0;font-weight:400}.value{font-size:clamp(16px,min(3.8dvh,5.6vw),30px);line-height:1.15;font-weight:600;white-space:nowrap;letter-spacing:-.4px;font-variant-numeric:tabular-nums}.unit{font-size:12px;font-weight:400;letter-spacing:0}.sub{color:#96b09f;font-size:10px;margin-top:3px}.foot{flex:0 0 18px;font-size:11px;color:#a6bcaf;display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}.foot span{overflow:hidden;text-overflow:ellipsis}#connect{font-size:12px;padding:8px 10px;background:#d3f0b2;color:#13271c}.card:has(#total) .value{font-size:clamp(13px,min(3dvh,4.5vw),25px)}.mode .value{font-size:clamp(16px,3.2vh,26px)}
+dialog{background:#15251e;color:#edf6f1;border:1px solid #4b6252;border-radius:20px;width:min(94vw,540px);max-height:90vh;max-height:90dvh;padding:0;overscroll-behavior:contain}dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}.sheetHead{position:sticky;top:0;background:#15251e;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;z-index:1;border-bottom:1px solid #31443c}h2{font-size:20px;margin:0}.sheetBody{padding:0 20px 24px}.setting{padding:20px 0;border-bottom:1px solid #31443c}h3{font-size:16px;margin:0 0 10px}.hint{font-size:13px;color:#b1c6b7;line-height:1.5;margin:8px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}.actions button{flex:1}select{width:100%;min-height:44px;background:#263c30;border:1px solid #496052;border-radius:10px;padding:10px}.danger{color:#ffd3b8}.message{font-size:13px;min-height:20px;line-height:1.4;margin-top:12px}pre{font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;padding:14px 0;color:#b1c6b7}a{color:#d3f0b2}@media(orientation:landscape) and (max-height:550px){.grid{grid-template-columns:1.5fr repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.hero{grid-column:1;grid-row:1/4}.speed{font-size:clamp(48px,23dvh,110px)}.speed .unit{display:block;text-align:center;margin-top:8px}.ride{gap:5px}header{flex-basis:44px}.grid{gap:6px}.card{padding:6px 9px;border-radius:12px}.value{font-size:clamp(15px,5vh,23px)}.label{font-size:10px;margin-bottom:3px}.sub{font-size:9px}}@media(max-height:520px) and (orientation:portrait){.speed{font-size:52px}.card{padding:5px 8px}.value{font-size:17px}.label{font-size:10px}.sub{display:none}}
+</style></head><body>
+<main class="ride">
+<header><strong>E·BIKE</strong><span id="connection" role="status">Nicht verbunden</span><button id="connect" type="button">Verbinden</button><span id="clock">—</span><button class="icon" id="settingsOpen" aria-label="Einstellungen öffnen" title="Einstellungen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m9 3 .6-1h4.8l.6 3 2 .9 2.8-1 2.4 4.2-2.2 2v2.2l2.2 2-2.4 4.2-2.8-1-2 .9-.6 2.6H9.6L9 19.4l-2-.9-2.8 1-2.4-4.2 2.2-2v-2.2l-2.2-2 2.4-4.2 2.8 1 2-.9Z"/><circle cx="12" cy="12" r="3.5"/></svg></button></header>
+<div class="grid">
+<section class="card hero"><div class="label">Geschwindigkeit</div><div class="speed"><span id="speed">—</span> <span class="unit">km/h</span></div></section>
+<section class="card mode"><div class="label">Fahrstufe</div><div class="value" id="mode">—</div><div class="sub">angefordert</div></section>
+<section class="card"><div class="label">Akku</div><div class="value"><span id="battery">—</span> <span class="unit">%</span></div></section>
+<section class="card"><div class="label">Temperatur</div><div class="value"><span id="temperature">—</span> <span class="unit">°C</span></div></section>
+<section class="card"><div class="label">Tour</div><div class="value"><span id="trip">—</span> <span class="unit">km</span></div></section>
+<section class="card"><div class="label">Maximum</div><div class="value"><span id="maximum">—</span> <span class="unit">km/h</span></div></section>
+<section class="card"><div class="label">Ø in Bewegung</div><div class="value"><span id="average">—</span> <span class="unit">km/h</span></div></section>
+<section class="card"><div class="label">Fahrzeit</div><div class="value" id="time">—</div></section>
+<section class="card"><div class="label">Licht · gemeldet</div><div class="value" id="light">—</div><div class="sub" id="lightRequest">—</div></section>
+<section class="card"><div class="label">Gesamt · lokal</div><div class="value"><span id="total">—</span> <span class="unit">km</span></div></section>
+</div><footer class="foot"><span id="bike">Zum Start verbinden</span><span id="transport">v0.4 · BLE</span></footer>
+</main>
+<dialog id="settings" aria-labelledby="settingsTitle"><div class="sheetHead"><h2 id="settingsTitle">Einstellungen</h2><button class="icon" id="settingsClose" type="button" aria-label="Einstellungen schließen">✕</button></div><div class="sheetBody">
+<p class="message" id="message" role="status" aria-live="polite"></p>
+<section class="setting"><h3>Licht</h3><div class="actions"><button id="lightOn" type="button" disabled>Einschalten</button><button id="lightOff" type="button" disabled>Ausschalten</button></div><p class="hint" id="lightDetail">Noch keine Rückmeldung vom Fahrrad.</p></section>
+<section class="setting"><h3>Unterstützung</h3><label for="modeSelect" class="hint">Fahrstufe anfordern</label><select id="modeSelect" disabled><option value="0">OFF</option><option value="1">ECO</option><option value="2">TOUR</option><option value="3">SPORT</option><option value="4">TURBO</option></select></section>
+<section class="setting"><h3>Uhrzeit</h3><button id="syncClock" type="button" disabled>Uhr vom Handy übernehmen</button><p class="hint">Übernimmt deine lokale Handy-Uhrzeit einschließlich Sekunden.</p></section>
+<section class="setting"><h3>Neue Tour</h3><button id="resetTrip" class="danger" type="button" disabled>Tour zurücksetzen …</button><p class="hint">Setzt Tourstrecke, Maximum, Durchschnitt und Fahrzeit zurück. Der Gesamtzähler bleibt erhalten.</p><div id="resetConfirm" hidden><p>Diese Tour wirklich zurücksetzen?</p><div class="actions"><button id="resetCancel" type="button">Abbrechen</button><button id="resetYes" class="danger" type="button" disabled>Ja, zurücksetzen</button></div></div></section>
+<section class="setting"><h3>Verbindung</h3><p class="hint" id="connectionHelp"></p><button id="disconnect" type="button" hidden>Bluetooth trennen</button><p class="hint">Für die Fahrt diese Ansicht geöffnet lassen. Hintergrundbetrieb und ein dauerhaft eingeschalteter Bildschirm hängen vom Handy ab.</p></section>
+<details><summary>Sensor & Diagnose</summary><p class="hint" id="sensor">Kein Sensorwert.</p><p class="hint">Zusätzliche CAN-Dekodierungen aus v0.2, am Fahrrad noch zu prüfen:</p><pre id="extra">—</pre><pre id="diagnostics">Noch keine Daten.</pre></details>
+<p class="hint">v0.4 · Tourwerte werden im ESP gespeichert. Licht und Fahrstufe sind Anforderungen; die Fahrzeug-Rückmeldung kann abweichen.</p>
+</div></dialog>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),set=(id,value)=>{el(id).textContent=value;};
+const modes=['OFF','ECO','TOUR','SPORT','TURBO'];
+const fmt=(n,d=1)=>typeof n==='number'&&Number.isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const wifi=['192.168.4.1','localhost','127.0.0.1'].includes(location.hostname);
+const serviceUUID='f15e0001-69e3-4f85-9e83-a3e6e2b07704',dataUUID='f15e0002-69e3-4f85-9e83-a3e6e2b07704',controlUUID='f15e0003-69e3-4f85-9e83-a3e6e2b07704';
+let device=null,dataChar=null,controlChar=null,online=false,lastData=null,busy=false,pending=null,gattBusy=false;
+const message=text=>set('message',text);
+function controls(){
+ for(const id of ['syncClock','resetTrip','resetYes'])el(id).disabled=!online||busy||!!pending;
+ for(const id of ['lightOn','lightOff','modeSelect'])el(id).disabled=!online||busy||!!pending||!lastData?.display_on;
+ el('disconnect').hidden=wifi||!device?.gatt?.connected;
+}
+function decodeBLE(a){
+ if(!Array.isArray(a)||a.length!==33||a[0]!==4)throw Error('Keine aktuellen v0.4-Daten');
+ return{version:'0.4',uptime_ms:a[1],display_on:!!a[2],bus_live:!!a[3],mode_request:a[4],light_request:!!a[5],light_actual:a[6]<0?null:!!a[6],speed_kmh:a[7],battery_percent:a[8],temperature_c:a[9],trip_km:a[10],total_local_km:a[11],maximum_kmh:a[12],average_kmh:a[13],moving_ms:a[14],clock_seconds:a[15]<0?null:a[15],cadence_rpm:a[16],motor_power_w:a[17],range_km:a[18],vehicle_total_km:a[19],sensor:a[20]===96?'BME280':a[20]===88?'BMP280':'nicht erkannt',sensor_address:a[21],rx:a[22],tx_ok:a[23],tx_fail:a[24],tec:a[25],rec:a[26],rx_lost:a[27],rx_overrun:a[28],loop_max_us:a[29],last_command_id:a[30],last_command_ok:!!a[31],phase:['WAIT_RX','RUN','INIT','OFF','CAN_ERROR'][a[32]]||'?'};
+}
+function render(d){
+ online=true;lastData=d;
+ set('speed',fmt(d.speed_kmh));set('battery',fmt(d.battery_percent,0));set('temperature',fmt(d.temperature_c));set('mode',modes[d.mode_request]||'—');
+ set('trip',fmt(d.trip_km,2));set('total',fmt(d.total_local_km,1));set('maximum',fmt(d.maximum_kmh));set('average',fmt(d.average_kmh));
+ const m=Math.floor(d.moving_ms/60000);set('time',Math.floor(m/60)+':'+String(m%60).padStart(2,'0'));
+ set('clock',d.clock_seconds===null?'—':String(Math.floor(d.clock_seconds/3600)).padStart(2,'0')+':'+String(Math.floor(d.clock_seconds/60)%60).padStart(2,'0'));
+ set('light',d.light_actual===null?'—':d.light_actual?'An':'Aus');set('lightRequest','Soll: '+(d.light_request?'an':'aus'));
+ set('lightDetail','Angefordert: '+(d.light_request?'an':'aus')+' · Gemeldet: '+(d.light_actual===null?'unbekannt':d.light_actual?'an':'aus'));
+ set('sensor',d.sensor+' · '+fmt(d.temperature_c)+' °C');
+ set('bike',!d.display_on?'Display ausgeschaltet':d.bus_live?'Fahrrad verbunden':'Keine aktuellen Fahrradwerte');
+ set('connection','Verbunden');el('connection').dataset.ok='true';
+ set('extra',`Trittfrequenz ${fmt(d.cadence_rpm,0)} rpm\nLeistung ${fmt(d.motor_power_w,0)} W\nReichweite ${fmt(d.range_km,0)} km\nGesamtstrecke CAN ${fmt(d.vehicle_total_km,0)} km`);
+ set('diagnostics',`v${d.version} · ${d.phase}\nRX ${d.rx} · TX OK ${d.tx_ok} · Fehler ${d.tx_fail}\nTEC ${d.tec} · REC ${d.rec}\nRX verloren ${d.rx_lost} · Overrun ${d.rx_overrun}\nLängste Schleife ${fmt(d.loop_max_us/1000)} ms\nESP-Laufzeit ${Math.floor(d.uptime_ms/1000)} s`);
+ if(pending&&d.last_command_id===pending.id){message(d.last_command_ok?pending.success:'Nicht übernommen: Display ausgeschaltet oder Steuerung deaktiviert.');pending=null;}
+ if(pending&&Date.now()-pending.at>7000){message('Keine Ausführungsbestätigung. Bitte den Zustand prüfen; es wird nicht automatisch erneut gesendet.');pending=null;}
+ if(!pending&&!busy)el('modeSelect').value=String(d.mode_request);
+ controls();
+}
+function offline(){
+ online=false;set('connection','Getrennt');el('connection').dataset.ok='false';
+ for(const id of ['speed','battery','temperature','mode','light','clock'])set(id,'—');
+ set('lightRequest','Keine Daten');set('bike','Keine Verbindung zum ESP');
+ if(pending){message('Verbindung unterbrochen. Ausführung unbestätigt – Zustand nach dem Verbinden prüfen.');pending=null;}
+ controls();
+}
+async function http(url,options={}){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3000);
+ try{const r=await fetch(url,{...options,cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}
+}
+const parseValue=value=>JSON.parse(new TextDecoder().decode(value));
+async function bleOperation(operation,timeout=6000){
+ let timer;
+ try{return await Promise.race([operation,new Promise((_,reject)=>{timer=setTimeout(()=>{device?.gatt?.disconnect();reject(Error('Bluetooth-Zeitüberschreitung'));},timeout);})]);}
+ finally{clearTimeout(timer);}
+}
+async function connectBLE(){
+ if(!navigator.bluetooth){message('Web Bluetooth fehlt. Android: Chrome verwenden. iPhone: diese HTTPS-Seite in Bluefy öffnen.');el('settings').showModal();return;}
+ el('connect').disabled=true;
+ try{
+  if(device?.gatt?.connected)device.gatt.disconnect();
+  device=await navigator.bluetooth.requestDevice({filters:[{services:[serviceUUID]}]});
+  device.addEventListener('gattserverdisconnected',()=>{dataChar=null;controlChar=null;offline();el('connect').hidden=false;});
+  const server=await device.gatt.connect(),service=await server.getPrimaryService(serviceUUID);
+  dataChar=await service.getCharacteristic(dataUUID);controlChar=await service.getCharacteristic(controlUUID);
+  // First protected read triggers OS Bluetooth pairing (PIN shown on ESP Info page).
+  gattBusy=true;
+  try{render(decodeBLE(parseValue(await bleOperation(dataChar.readValue(),45000))));}finally{gattBusy=false;}
+  el('connect').hidden=true;message('Bluetooth verbunden.');
+ }catch(e){if(device?.gatt?.connected)device.gatt.disconnect();offline();message('Verbinden fehlgeschlagen: '+e.message);el('settings').showModal();}
+ finally{el('connect').disabled=false;}
+}
+async function sendCommand(body,success){
+ if(!online||busy||pending)return;
+ busy=true;controls();message('Wird übertragen …');
+ try{
+  let response;
+  if(wifi)response=await http('/api/control',{method:'POST',headers:{'Content-Type':'text/plain','X-EBike-Control':'1'},body});
+  else{
+   // Only one GATT operation at once; no write overlaps a status read.
+   const start=Date.now();while(gattBusy){if(Date.now()-start>3000)throw Error('Bluetooth beschäftigt');await new Promise(r=>setTimeout(r,25));}
+   if(!controlChar||!device?.gatt?.connected)throw Error('Bluetooth getrennt');
+   gattBusy=true;
+   try{
+    const bytes=new TextEncoder().encode(body);
+    if(controlChar.writeValueWithResponse)await bleOperation(controlChar.writeValueWithResponse(bytes));else await bleOperation(controlChar.writeValue(bytes));
+    response=parseValue(await bleOperation(controlChar.readValue()));
+   }finally{gattBusy=false;}
+  }
+  if(!response.id||response.error)throw Error(response.error||'Ungültige Antwort');
+  pending={id:response.id,success,at:Date.now()};message('Übertragen – warte auf den ESP …');
+ }catch(e){message('Keine Bestätigung: '+e.message+'. Zustand prüfen, bevor du erneut sendest.');}
+ finally{busy=false;controls();}
+}
+async function poll(){
+ if(!document.hidden&&!gattBusy&&!busy){
+  try{
+   if(wifi)render(await http('/api/status'));
+   else if(dataChar&&device?.gatt?.connected){gattBusy=true;try{render(decodeBLE(parseValue(await bleOperation(dataChar.readValue()))));}finally{gattBusy=false;}}
+  }catch(e){offline();}
+ }
+ setTimeout(poll,1000);
+}
+el('settingsOpen').addEventListener('click',()=>el('settings').showModal());
+el('settingsClose').addEventListener('click',()=>el('settings').close());
+el('settings').addEventListener('close',()=>{el('resetConfirm').hidden=true;el('settingsOpen').focus();});
+el('connect').addEventListener('click',connectBLE);
+el('disconnect').addEventListener('click',()=>device?.gatt?.disconnect());
+el('lightOn').addEventListener('click',()=>sendCommand('light=1','Licht EIN angefordert. Rückmeldung oben beachten.'));
+el('lightOff').addEventListener('click',()=>sendCommand('light=0','Licht AUS angefordert. Rückmeldung oben beachten.'));
+el('modeSelect').addEventListener('change',()=>sendCommand('mode='+el('modeSelect').value,'Fahrstufe angefordert.'));
+el('syncClock').addEventListener('click',()=>{const d=new Date();sendCommand('clock='+(d.getHours()*3600+d.getMinutes()*60+d.getSeconds()),'Uhrzeit übernommen.');});
+el('resetTrip').addEventListener('click',()=>{el('resetConfirm').hidden=false;el('resetYes').focus();});
+el('resetCancel').addEventListener('click',()=>{el('resetConfirm').hidden=true;});
+el('resetYes').addEventListener('click',()=>{el('resetConfirm').hidden=true;sendCommand('trip=reset','Tour zurückgesetzt. Gesamtzähler erhalten.');});
+el('connect').hidden=wifi;set('transport','v0.4 · '+(wifi?'WLAN':'BLE'));
+set('connectionHelp',wifi?'Mit dem ESP-WLAN verbinden und 192.168.4.1 öffnen.':'Android: Chrome. iPhone: Bluefy. Oben „Verbinden“ wählen und EBike-V04 auswählen. Beim ersten Koppeln den sechsstelligen PIN eingeben (ESP: Info-Seite BLE PIN).');
+if(!wifi&&!navigator.bluetooth)message('Für Bluetooth: Android mit Chrome oder iPhone mit Bluefy verwenden.');
+if(!wifi&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+poll();
+</script></body></html>
